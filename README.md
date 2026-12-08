@@ -15,7 +15,7 @@
 
 需要 Python 3.10+（当前开发环境为 3.13）。
 
-**一键安装**：把 `ecdict-sqlite-28.zip` 放到 `data/` 后双击 `setup_engpaper.bat`。
+**一键安装**：双击 `setup_engpaper.bat`。脚本会创建虚拟环境、安装依赖，并自动下载离线词典（约 207 MB，托管在本仓库 Release）后解压。
 
 手动安装：
 
@@ -28,17 +28,23 @@ uv venv .venv
 uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 # 或者：.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# 3) 安装离线词典：把 ecdict-sqlite-28.zip 放到 data/ 后执行
+# 3) 安装离线词典（自动下载 207 MB，校验 SHA-256 后解压）
 .venv\Scripts\python.exe tools\install_dict.py
 
 # 4) 生成本地配置
 copy config.example.json config.json
 ```
 
+离线词典：
+
+- [ecdict-sqlite-28.zip](https://github.com/dawn-471/EngPaperTeacher/releases/download/v1.0.0/ecdict-sqlite-28.zip)（约 207 MB；解压后 `data/stardict.db` 约 850 MB）由本仓库 Release 托管。
+- `install_dict.py` 默认自动下载并校验 SHA-256；已有本地 zip 时用 `--zip data\ecdict-sqlite-28.zip`，不能联网时用 `--no-download`。
+- 词典来自 [ECDICT](https://github.com/skywind3000/ECDICT)（MIT 许可），`data/` 不入库。
+- 不装词典也能启动：点词翻译会退化为在线词典与在线翻译。
+
 依赖说明：
 
 - `en_core_web_sm` 已通过 `requirements.txt` 中的 wheel URL 安装。
-- 离线词典较大（`data/stardict.db` 约 850MB），`data/` 不入库，需要单独安装。
 - `edge-tts` 必须为 `7.3.1` 或更新版本，旧版本会因微软端点变更返回 403。
 
 ## 运行

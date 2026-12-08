@@ -29,11 +29,16 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo [4/4] Installing offline dictionary if available...
-if exist data\ecdict-sqlite-28.zip (
-  .venv\Scripts\python.exe tools\install_dict.py
-) else (
-  echo data\ecdict-sqlite-28.zip not found; run tools\install_dict.py later.
+echo [4/4] Installing offline dictionary...
+if not exist data mkdir data
+.venv\Scripts\python.exe tools\install_dict.py
+if errorlevel 1 (
+  echo.
+  echo Dictionary install failed. Download it manually from:
+  echo   https://github.com/dawn-471/EngPaperTeacher/releases/download/v1.0.0/ecdict-sqlite-28.zip
+  echo Put the zip into data\ and rerun:
+  echo   .venv\Scripts\python.exe tools\install_dict.py
+  echo The app still runs without it: word lookup falls back to online sources.
 )
 
 echo.
